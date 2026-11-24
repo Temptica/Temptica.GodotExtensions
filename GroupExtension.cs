@@ -44,5 +44,11 @@ public static class GroupExtension
             var groupName =  typeof(GroupType).Name[..^Length];
             return node.GetTree().GetNodeCountInGroup(groupName);
         }
+        
+        public void RemoveFromGroup<T>() where T : IGroup
+        {
+            var groupName = typeof(T).Name[..^Length];
+            node.RemoveFromGroup(groupName);
+        }
     }
 }
