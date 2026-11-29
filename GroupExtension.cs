@@ -20,20 +20,35 @@ public static class GroupExtension
         tree.CallGroup(groupName, methode, variants);
     }
 
-    public static void CallGroup<T>(this Node node, StringName methode, params Variant[] variants) where T : IGroup
+    extension(Node node)
     {
-        node.GetTree().CallGroup<T>(methode, variants);
-    }
+        public void CallGroup<T>(StringName methode, params Variant[] variants) where T : IGroup
+        {
+            node.GetTree().CallGroup<T>(methode, variants);
+        }
 
-    public static void AddToGroup<T>(this Node node) where T : IGroup
-    {
-        var groupName = typeof(T).Name[..^Length];
-        node.AddToGroup(groupName);
-    }
-    
-    public static List<NodeType> GetNodesInGroup<NodeType, GroupType>(this Node node) where NodeType : Node where GroupType : IGroup
-    {
-        var groupName = typeof(GroupType).Name[..^Length];
-        return node.GetTree().GetNodesInGroup(groupName).OfType<NodeType>().ToList();
+        public void AddToGroup<T>() where T : IGroup
+        {
+            var groupName = typeof(T).Name[..^Length];
+            node.AddToGroup(groupName);
+        }
+
+        public List<NodeType> GetNodesInGroup<NodeType, GroupType>() where NodeType : Node where GroupType : IGroup
+        {
+            var groupName = typeof(GroupType).Name[..^Length];
+            return node.GetTree().GetNodesInGroup(groupName).OfType<NodeType>().ToList();
+        }
+
+        public int GetNodesCountInGroup<GroupType>() where GroupType : IGroup
+        {
+            var groupName =  typeof(GroupType).Name[..^Length];
+            return node.GetTree().GetNodeCountInGroup(groupName);
+        }
+        
+        public void RemoveFromGroup<T>() where T : IGroup
+        {
+            var groupName = typeof(T).Name[..^Length];
+            node.RemoveFromGroup(groupName);
+        }
     }
 }

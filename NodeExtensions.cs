@@ -4,15 +4,24 @@ namespace Temptica.GodotExtensions;
 
 public static class NodeExtensions
 {
-    public static List<T> GetAllChildren<T>(this Node? node) where T : GodotObject
+    /// <summary>
+    /// Gets all children (and recursive children if enabled) of a given type under this node.
+    /// </summary>
+    /// <param name="node"></param>
+    /// <param name="recursive"></param>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public static List<T> GetAllChildren<T>(this Node? node, bool recursive = true) where T : GodotObject
     {
         if(node == null) return [];
         var children = node.GetChildren().ToList();
         var childrenOfT = children.OfType<T>().ToList();
 
+        if (!recursive) return childrenOfT;
+        
         foreach (var childNode in children)
         {
-            childrenOfT.AddRange(childNode.GetAllChildren<T>());
+            childrenOfT.AddRange(childNode.GetAllChildren<T>(recursive));
         }
         return childrenOfT;
     }
